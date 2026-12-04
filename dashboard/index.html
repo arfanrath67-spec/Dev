@@ -1,5 +1,8 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Secure Remote View</title><link rel="stylesheet" href="./style.css"></head>
-<body><main><header><p class="eyebrow">SECURE REMOTE VIEW</p><h1>Device viewing session</h1><p>The Android owner must approve camera and screen sharing on their device.</p></header>
-<section><h2>Connect with invitation</h2><label for="invite">Invitation URL or token</label><input id="invite" placeholder="Paste invitation supplied by device owner"><button id="connect">Connect</button><p id="status" role="status">Not connected</p></section>
-<section><h2>Live view</h2><div class="streams"><figure><figcaption>Camera</figcaption><video id="camera" autoplay playsinline></video></figure><figure><figcaption>Shared screen</figcaption><video id="screen" autoplay playsinline></video></figure></div><p>Streams appear only after the device owner explicitly approves each capture type.</p></section></main><script src="./app.js"></script></body></html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Secure Remote View</title><link rel="stylesheet" href="./style.css"></head>
+<body><main>
+<header><p class="eyebrow">SECURE REMOTE VIEW</p><h1>Device viewing session</h1><p>Viewing begins only after the Android owner approves sharing on their device.</p></header>
+<section><h2>Connect with invitation</h2><label for="invite">Invitation URL or JSON</label><input id="invite" autocomplete="off" placeholder="Paste the invitation from the device owner"><button id="connect">Connect</button><p id="status" role="status" aria-live="polite">Not connected</p></section>
+<section><h2>Live view</h2><div class="streams"><figure><figcaption>Camera / first stream</figcaption><video id="camera" autoplay playsinline controls></video></figure><figure><figcaption>Screen / second stream</figcaption><video id="screen" autoplay playsinline controls></video></figure></div><p>Only the Android owner can start or stop capture. This viewer does not request access to your device camera or screen.</p></section>
+</main><script src="./app.js"></script></body></html>
