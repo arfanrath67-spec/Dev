@@ -20,6 +20,6 @@ export class SessionRoom{
 }
 export default{async fetch(req,env){const u=new URL(req.url);if(u.pathname==="/health")return json({ok:true});
  if(u.pathname==="/invite"&&req.method==="POST"){if(!env.ADMIN_TOKEN||req.headers.get("Authorization")!=="Bearer "+env.ADMIN_TOKEN)return json({error:"unauthorized"},401);const sessionId=crypto.randomUUID(),bytes=crypto.getRandomValues(new Uint8Array(32)),token=[...bytes].map(b=>b.toString(16).padStart(2,"0")).join("");const stub=env.SESSIONS.get(env.SESSIONS.idFromName(sessionId));const r=await stub.fetch("https://internal/init",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({token})});if(!r.ok)return json({error:"init failed"},500);return json({sessionId,token,ownerApprovalRequired:true});}
- const m=u.pathname.match(/^\\/session\\/([a-f0-9-]+)\\/ws$/i);if(m){const forwarded=new URL(req.url);forwarded.pathname="/ws";return env.SESSIONS.get(env.SESSIONS.idFromName(m[1])).fetch(new Request(forwarded,req));}
+ const parts=u.pathname.split("/");if(parts.length===4&&parts[1]==="session"&&parts[3]==="ws"&&/^[a-f0-9-]+$/i.test(parts[2])){const forwarded=new URL(req.url);forwarded.pathname="/ws";return env.SESSIONS.get(env.SESSIONS.idFromName(parts[2])).fetch(new Request(forwarded,req));}
  return json({error:"not found"},404);
 }};
